@@ -2,7 +2,7 @@
 
 set -eu
 
-node_ver=v26.13.1
+node_ver=v26.14.0
 
 apk add \
   clang \
