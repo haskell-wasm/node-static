@@ -10,6 +10,7 @@ curl -f -L https://nodejs.org/dist/$node_ver/node-$node_ver.tar.xz | tar xJ --st
 curl -f -L https://raw.githubusercontent.com/nodejs/node/$node_ver/tools/osx-codesign.sh -o tools/osx-codesign.sh
 curl -f -L https://raw.githubusercontent.com/nodejs/node/$node_ver/tools/osx-notarize.sh -o tools/osx-notarize.sh
 patch -p1 -i "$GITHUB_WORKSPACE/wasm-gdb-remote.diff"
+patch -p1 -i "$GITHUB_WORKSPACE/macos-deployment-target.diff"
 
 make -j"$(sysctl -n hw.physicalcpu)" binary
 

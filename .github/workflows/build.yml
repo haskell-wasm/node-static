@@ -45,6 +45,8 @@ jobs:
 
       - name: build-macos
         if: ${{ runner.os == 'macOS' }}
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "11.0"
         run: |
           ./build-macos.sh
 
