@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-node_ver=v26.14.0
+node_ver=v26.15.0
 
 cd "$(mktemp -d)"
 
