@@ -1,8 +1,8 @@
 diff --git a/common.gypi b/common.gypi
-index 71840b13..720cbac0 100644
+index 87281135..cb0f42c4 100644
 --- a/common.gypi
 +++ b/common.gypi
-@@ -783,7 +783,7 @@
+@@ -784,7 +784,7 @@
            'GCC_ENABLE_PASCAL_STRINGS': 'NO',        # No -mpascal-strings
            'GCC_STRICT_ALIASING': 'NO',              # -fno-strict-aliasing
            'PREBINDING': 'NO',                       # No -Wl,-prebind
@@ -11,3 +11,40 @@ index 71840b13..720cbac0 100644
            'USE_HEADERMAP': 'NO',
            'WARNING_CFLAGS': [
              '-Wall',
+diff --git a/src/json_utils.h b/src/json_utils.h
+index 6d220b4c..125f2aa5 100644
+--- a/src/json_utils.h
++++ b/src/json_utils.h
+@@ -6,5 +6,7 @@
+ #include "node_concepts.h"
+
++#include <xlocale.h>
+ #include <charconv>
++#include <cstdio>
+ #include <limits>
+ #include <ostream>
+@@ -164,15 +166,16 @@ class JSONWriter {
+       // and an exponent. Match the default ostream precision.
+       char buffer[128];
+-      std::to_chars_result result;
+       if constexpr (std::is_floating_point_v<T>) {
+-        result = std::to_chars(buffer,
+-                               buffer + sizeof(buffer),
+-                               number,
+-                               std::chars_format::general,
+-                               6);
++        // Floating-point std::to_chars requires macOS 13.3.
++        snprintf_l(buffer,
++                   sizeof(buffer),
++                   LC_C_LOCALE,
++                   "%.6Lg",
++                   static_cast<long double>(number));
++        string_out_->append(buffer);
+       } else {
+-        result = std::to_chars(buffer, buffer + sizeof(buffer), number);
++        auto result = std::to_chars(buffer, buffer + sizeof(buffer), number);
++        string_out_->append(buffer, result.ptr);
+       }
+-      string_out_->append(buffer, result.ptr);
+     }
+   }
